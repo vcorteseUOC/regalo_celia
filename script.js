@@ -3,7 +3,6 @@
 // Global variables
 let isEnvelopeOpened = false;
 let currentSection = 'mission';
-let autoScrolledToDestination = false;
 
 // DOM Elements
 const envelopeContainer = document.getElementById('envelopeContainer');
@@ -14,7 +13,6 @@ const envelopeAnimation = document.getElementById('envelope-animation');
 const seeDestinationBtn = document.getElementById('seeDestinationBtn');
 const backToStartBtn = document.getElementById('backToStartBtn');
 const seeSurprisesBtn = document.getElementById('seeSurprisesBtn');
-const scrollToPlan = document.getElementById('scrollToPlan');
 
 // Scroll blocking functions
 function preventScrollOnly(e) {
@@ -96,10 +94,6 @@ function initializeEventListeners() {
     }
     
     // Navigation buttons
-    if (scrollToPlan) {
-        scrollToPlan.addEventListener('click', () => navigateToSection('plan'));
-    }
-    
     if (seeDestinationBtn) {
         seeDestinationBtn.addEventListener('click', () => navigateToSection('destination'));
     }
@@ -150,40 +144,6 @@ function navigateToSection(sectionId) {
 
 function scrollToSection(sectionId) {
     navigateToSection(sectionId);
-}
-
-function updateScrollIndicatorVisibility(sectionId) {
-    if (scrollToPlan) {
-        if (sectionId === 'destination') {
-            scrollToPlan.classList.remove('hidden');
-            
-            // Add controlled scroll functionality with debounce
-            let scrollTimeout;
-            const handleDestinationScroll = () => {
-                clearTimeout(scrollTimeout);
-                scrollTimeout = setTimeout(() => {
-                    scrollToPlan.classList.add('fade-out');
-                    setTimeout(() => {
-                        scrollToPlan.classList.add('hidden');
-                        scrollToPlan.classList.remove('fade-out');
-                    }, 500);
-                    
-                    // Scroll to plan section
-                    setTimeout(() => {
-                        navigateToSection('plan');
-                    }, 100);
-                    
-                    // Remove event listener
-                    window.removeEventListener('scroll', handleDestinationScroll);
-                }, 300); // Wait 300ms after scroll stops
-            };
-            
-            // Add scroll listener
-            window.addEventListener('scroll', handleDestinationScroll);
-        } else {
-            scrollToPlan.classList.add('hidden');
-        }
-    }
 }
 
 function updateActiveNavDot() {
@@ -271,14 +231,7 @@ function showScrollIndicator() {
             
             // Scroll to destination section
             setTimeout(() => {
-                autoScrolledToDestination = true;
                 scrollToSection('destination');
-                // Show destination scroll indicator after scroll completes
-                setTimeout(() => {
-                    autoScrolledToDestination = false;
-                    currentSection = 'destination';
-                    updateScrollIndicatorVisibility('destination');
-                }, 1200);
             }, 100);
             
             // Remove event listener
@@ -377,23 +330,6 @@ function initializeScrollEffects() {
     sections.forEach(section => {
         observer.observe(section);
     });
-    
-    // Show destination scroll indicator when destination section is visible
-    const destinationSection = document.getElementById('destination');
-    if (destinationSection) {
-        let destinationIndicatorShown = false;
-        const destinationObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting && !destinationIndicatorShown && !autoScrolledToDestination) {
-                    destinationIndicatorShown = true;
-                    currentSection = 'destination';
-                    updateScrollIndicatorVisibility('destination');
-                }
-            });
-        }, { threshold: 0.3 });
-        
-        destinationObserver.observe(destinationSection);
-    }
 }
 
 // Surprise Cards
