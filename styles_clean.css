@@ -1,0 +1,896 @@
+/* ===== MISIÓN OPORTO - ESTILO LIMPIO ===== */
+
+/* CSS Variables - Oporto Color Palette */
+:root {
+  /* Oporto Colors */
+  --navy-deep: #0f2f49;
+  --azulejo-blue: #1f5f85;
+  --paper-cream: #f6ecdb;
+  --paper-light: #fbf2e4;
+  --parchment-beige: #ead9bf;
+  --wax-red: #7c2638;
+  --sage-green: #61725c;
+  --text-dark: #1b2730;
+  
+  /* Typography */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-script: 'Dancing Script', cursive;
+  
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 4rem;
+  
+  /* Border radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 50%;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.15);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.2);
+  --shadow-xl: 0 16px 40px rgba(0,0,0,0.25);
+}
+
+/* Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--paper-cream);
+  overflow-x: hidden;
+}
+
+/* Navigation Dots */
+.nav-dots {
+  position: fixed;
+  right: var(--spacing-md);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: rgba(31, 95, 133, 0.3);
+  border: 2px solid var(--azulejo-blue);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.nav-dot:hover {
+  background-color: rgba(31, 95, 133, 0.6);
+  transform: scale(1.2);
+}
+
+.nav-dot.active {
+  background-color: var(--azulejo-blue);
+  transform: scale(1.2);
+}
+
+/* Screen Layout */
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  position: relative;
+}
+
+.content-wrapper {
+  max-width: 1200px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Portuguese Tile Decorations */
+.azulejo-decoration {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  opacity: 0.15;
+  z-index: 1;
+}
+
+.azulejo-decoration.top-left {
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  background: linear-gradient(45deg, var(--azulejo-blue) 25%, transparent 25%, transparent 75%, var(--azulejo-blue) 75%, var(--azulejo-blue));
+  background-size: 20px 20px;
+  border-radius: var(--radius-sm);
+}
+
+.azulejo-decoration.bottom-right {
+  bottom: var(--spacing-md);
+  right: var(--spacing-md);
+  background: linear-gradient(45deg, var(--azulejo-blue) 25%, transparent 25%, transparent 75%, var(--azulejo-blue) 75%, var(--azulejo-blue));
+  background-size: 20px 20px;
+  border-radius: var(--radius-sm);
+}
+
+/* ===== SCREEN 1 - MISIÓN SECRETA ===== */
+.mission-screen {
+  background: linear-gradient(135deg, var(--paper-cream) 0%, var(--paper-light) 50%, var(--paper-cream) 100%);
+}
+
+.mission-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.mission-prompt {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--azulejo-blue);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-xs);
+}
+
+.mission-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.mission-description {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Envelope Styles */
+.envelope-image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  margin: 0 auto var(--spacing-md);
+  display: block;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+.envelope-image:hover {
+  transform: scale(1.05);
+}
+
+.envelope-image.opening {
+  opacity: 0;
+}
+
+/* Wax Seal */
+.wax-seal {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  margin: -30px auto 0;
+  background: radial-gradient(circle, var(--wax-red) 0%, #8b2f47 70%, #5a1d2e 100%);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(255, 255, 255, 0.2);
+  z-index: 3;
+  transition: all 0.8s ease;
+}
+
+.wax-seal.breaking {
+  transform: scale(0.8) rotate(15deg);
+  opacity: 0;
+}
+
+.wax-seal-inner {
+  color: var(--paper-cream);
+  font-size: 20px;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.envelope-instruction {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text-dark);
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.8;
+}
+
+.open-btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--azulejo-blue);
+  background-color: transparent;
+  border: 2px solid var(--azulejo-blue);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.open-btn:hover {
+  background-color: var(--azulejo-blue);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Porto River Line Art */
+.porto-river-art {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--azulejo-blue) 20%, 
+    var(--navy-deep) 50%, 
+    var(--azulejo-blue) 80%, 
+    transparent 100%);
+  opacity: 0.1;
+  clip-path: polygon(
+    0 50%, 10% 30%, 20% 40%, 30% 20%, 40% 35%, 50% 15%, 
+    60% 30%, 70% 10%, 80% 25%, 90% 5%, 100% 20%, 100% 100%, 0 100%
+  );
+}
+
+/* ===== SCREEN 2 - SOBRE ABIERTO ===== */
+.envelope-animation-screen {
+  background: linear-gradient(135deg, var(--paper-light) 0%, var(--parchment-beige) 100%);
+}
+
+.opened-envelope {
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.envelope-base {
+  background: var(--paper-cream);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  transform: perspective(1000px) rotateX(5deg);
+}
+
+.letter-paper {
+  background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.letter-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-md);
+}
+
+.postal-stamp {
+  width: 60px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--wax-red) 0%, #8b2f47 100%);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.stamp-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+
+.stamp-text {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.letter-content {
+  text-align: center;
+}
+
+.letter-main-text {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--navy-deep);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.4;
+}
+
+.letter-heart {
+  font-size: 3rem;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* ===== SCREEN 3 - REVELACIÓN DEL DESTINO ===== */
+.destination-screen {
+  background: linear-gradient(135deg, var(--azulejo-blue) 0%, var(--navy-deep) 100%);
+  color: white;
+}
+
+.destination-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.destination-subtitle {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--paper-cream);
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.9;
+}
+
+.destination-postcard {
+  background: var(--paper-cream);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  max-width: 500px;
+  margin: 0 auto var(--spacing-lg);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-postcard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--wax-red), var(--azulejo-blue), var(--sage-green));
+}
+
+.postcard-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, var(--azulejo-blue) 0%, var(--navy-deep) 100%);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.postcard-image::after {
+  content: '🌊';
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.3;
+  animation: wave 3s ease-in-out infinite;
+}
+
+.postcard-text {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  line-height: 1.6;
+  margin-bottom: var(--spacing-md);
+}
+
+.postcard-date {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--wax-red);
+  font-weight: 600;
+  text-align: right;
+}
+
+.destination-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background-color: var(--wax-red);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #5a1d2e;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: var(--navy-deep);
+  transform: translateY(-2px);
+}
+
+/* ===== SCREEN 4 - PLAN DEL VIAJE ===== */
+.plan-screen {
+  background: linear-gradient(135deg, var(--paper-light) 0%, var(--paper-cream) 100%);
+}
+
+.plan-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  color: var(--navy-deep);
+  margin-bottom: var(--spacing-lg);
+}
+
+.plan-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  color: var(--azulejo-blue);
+  margin-bottom: var(--spacing-xl);
+  opacity: 0.8;
+}
+
+.timeline {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+.timeline-line {
+  position: absolute;
+  left: 30px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--azulejo-blue) 0%, var(--wax-red) 100%);
+  border-radius: var(--radius-full);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: var(--spacing-xl);
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.2s; }
+.timeline-item:nth-child(2) { animation-delay: 0.4s; }
+.timeline-item:nth-child(3) { animation-delay: 0.6s; }
+.timeline-item:nth-child(4) { animation-delay: 0.8s; }
+
+.timeline-icon {
+  position: absolute;
+  left: -45px;
+  top: 0;
+  width: 60px;
+  height: 60px;
+  background: var(--paper-cream);
+  border: 4px solid var(--azulejo-blue);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.timeline-content {
+  background: white;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--azulejo-blue);
+}
+
+.timeline-day {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--navy-deep);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.timeline-title {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  color: var(--azulejo-blue);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.timeline-description {
+  font-family: var(--font-sans);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ===== SCREEN 5 - SORPRESAS ===== */
+.surprises-screen {
+  background: linear-gradient(135deg, var(--sage-green) 0%, var(--azulejo-blue) 100%);
+  color: white;
+}
+
+.surprises-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  color: white;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.surprises-subtitle {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: var(--spacing-xl);
+}
+
+.surprises-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-lg);
+  max-width: 1000px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.surprise-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.surprise-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--shadow-xl);
+}
+
+.surprise-card.locked {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.surprise-card.locked::after {
+  content: '🔒';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  opacity: 0.3;
+}
+
+.surprise-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-md);
+  display: block;
+}
+
+.surprise-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: white;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+.surprise-description {
+  font-family: var(--font-sans);
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  margin-bottom: var(--spacing-md);
+}
+
+.card-badge {
+  display: inline-block;
+  background: var(--wax-red);
+  color: white;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.surprise-card.unlocked .card-badge {
+  background: var(--sage-green);
+}
+
+/* ===== SCREEN 6 - PISTAS ===== */
+.clues-screen {
+  background: linear-gradient(135deg, var(--parchment-beige) 0%, var(--paper-cream) 100%);
+}
+
+.clues-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  color: var(--navy-deep);
+  margin-bottom: var(--spacing-md);
+}
+
+.clues-subtitle {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  color: var(--wax-red);
+  margin-bottom: var(--spacing-xl);
+  opacity: 0.8;
+}
+
+.clues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  max-width: 900px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.clue-card {
+  background: white;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  transition: all 0.3s ease;
+  border-top: 4px solid var(--azulejo-blue);
+}
+
+.clue-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.clue-number {
+  position: absolute;
+  top: -15px;
+  left: var(--spacing-md);
+  background: var(--wax-red);
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.clue-text {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: var(--spacing-sm);
+}
+
+.clue-hint {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--azulejo-blue);
+  opacity: 0.8;
+}
+
+/* ===== SCREEN 7 - MENSAJE FINAL ===== */
+.final-screen {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--azulejo-blue) 100%);
+  color: white;
+  text-align: center;
+}
+
+.final-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 5rem);
+  color: white;
+  margin-bottom: var(--spacing-md);
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.final-message {
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--paper-cream);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-xl);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+.final-signature {
+  font-family: var(--font-sans);
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: var(--spacing-xl);
+}
+
+.final-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(-10px) translateY(-5px); }
+  50% { transform: translateX(10px) translateY(-10px); }
+  75% { transform: translateX(-5px) translateY(-5px); }
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .screen {
+    padding: var(--spacing-md);
+  }
+  
+  .nav-dots {
+    right: var(--spacing-sm);
+  }
+  
+  .mission-title {
+    font-size: clamp(2.5rem, 10vw, 4rem);
+  }
+  
+  .destination-title {
+    font-size: clamp(3rem, 12vw, 5rem);
+  }
+  
+  .envelope-image {
+    max-width: 90%;
+  }
+  
+  .timeline {
+    padding-left: var(--spacing-md);
+  }
+  
+  .timeline-line {
+    left: 15px;
+  }
+  
+  .timeline-icon {
+    width: 50px;
+    height: 50px;
+    left: -35px;
+  }
+  
+  .timeline-content {
+    margin-left: var(--spacing-sm);
+  }
+  
+  .surprises-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .clues-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .final-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .azulejo-decoration {
+    width: 80px;
+    height: 80px;
+    opacity: 0.1;
+  }
+  
+  .mission-description,
+  .postcard-text,
+  .timeline-description {
+    font-size: 1rem;
+  }
+  
+  .surprise-card,
+  .clue-card {
+    padding: var(--spacing-md);
+  }
+  
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 0.9rem;
+  }
+}

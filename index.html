@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regalo de Cumpleaños</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&family=Bebas+Neue&family=Cinzel:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Navigation -->
+    
+    <!-- SCREEN 1 - MISIÓN SECRETA -->
+    <section id="mission" class="screen mission-screen">
+        <!-- Portuguese Tile Decorations -->
+        <div class="azulejo-decoration top-left"></div>
+        <div class="azulejo-decoration bottom-right"></div>
+        
+        <div class="content-wrapper">
+            <div class="mission-content">
+                <div class="mission-texts" id="missionTexts">
+                    <p class="mission-prompt">TIENES UNA</p>
+                    <h1 class="mission-title">MISIÓN SECRETA</h1>
+                    <p class="mission-description">
+                        Hay un plan escondido para nosotros.<br>
+                        Una escapada, una ciudad bonita,<br>
+                        algo de vino, un río y muchas ganas<br>
+                        de perdernos juntos.
+                    </p>
+                </div>
+                
+                <!-- Envelope Image -->
+                <img src="sobre_cerrado.png" alt="Sobre cerrado" class="envelope-image" id="envelopeContainer">
+                <img src="sobre_abierto.png" alt="Sobre abierto" class="envelope-image-opened hidden" id="envelopeOpened">
+            </div>
+        </div>
+        
+        <!-- Porto River Line Art -->
+        <div class="porto-river-art"></div>
+    </section>
+
+    <!-- SCREEN 3 - REVELACIÓN DEL DESTINO -->
+    <section id="destination" class="screen destination-screen">
+        <!-- Portuguese Tile Decorations -->
+        <div class="azulejo-decoration top-left"></div>
+        <div class="azulejo-decoration bottom-right"></div>
+        
+        <div class="content-wrapper">
+            <div class="destination-content">
+                <p class="destination-prompt">Nos vamos a...</p>
+                <h1 class="destination-title">OPORTO</h1>
+                <div class="destination-heart">♥</div>
+                
+                <!-- Postcard -->
+                <img src="postal.png" alt="Oporto" class="postcard-image">
+                
+                <!-- Countdown Timer -->
+                <div class="countdown-container">
+                    <p class="countdown-label">Faltan</p>
+                    <div class="countdown-timer" id="countdown">
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="days">00</span>
+                            <span class="countdown-label-small">días</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="hours">00</span>
+                            <span class="countdown-label-small">horas</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span class="countdown-number" id="minutes">00</span>
+                            <span class="countdown-label-small">minutos</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hidden" id="scrollToPlan">
+                    <span class="scroll-text">Desliza para ver el plan</span>
+                    <div class="scroll-arrow">↓</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Porto River Line Art -->
+        <div class="porto-river-art"></div>
+    </section>
+
+    <!-- SCREEN 4 - PLAN DEL VIAJE -->
+    <section id="plan" class="screen plan-screen">
+        <!-- Porto River Background -->
+        <div class="river-background"></div>
+        
+        <div class="content-wrapper">
+            <div class="plan-content">
+                <h2 class="plan-title">EL PLAN</h2>
+                
+                <!-- Timeline -->
+                <div class="timeline">
+                    <div class="timeline-line"></div>
+                    
+                    <!-- Day 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="icon">🧳</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-day">Día 1 — Llegada y primer paseo</h3>
+                            <p class="timeline-description">
+                                Aterrizamos, dejamos las cosas y vamos a tus rincones favoritos. 
+                                Primera vuelta, primeras fotos y primera excusa para brindar.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="icon">⛵</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-day">Día 2 — Río, barcos y bodegas</h3>
+                            <p class="timeline-description">
+                                Paseo por la Ribeira y visita a una bodega en Gaia. 
+                                El vino ya es tradición en las escapadas.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="icon">📷</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-day">Día 3 — Miradores y rincones</h3>
+                            <p class="timeline-description">
+                                Un día para disfrutar sin correr: vistas, buena comida, callejuelas, 
+                                y alguna sorpresita desbloqueable.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Day 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <span class="icon">✈️</span>
+                        </div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-day">Día 4 — Último paseo</h3>
+                            <p class="timeline-description">
+                                Desayuno tranquilo, últimas fotos y vuelta a casa con pena pero con 
+                                muchos recuerdos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 5 - SORPRESITAS DESBLOQUEABLES -->
+    <section id="surprises" class="screen surprises-screen">
+        <div class="content-wrapper">
+            <div class="surprises-content">
+                <h2 class="surprises-title">SORPRESITAS</h2>
+                <p class="surprises-subtitle">que se irán desbloqueando</p>
+                
+                <div class="surprises-grid">
+                    <!-- Flight Card -->
+                    <div class="surprise-card unlocked">
+                        <div class="card-icon-large">✈️</div>
+                        <h3 class="card-title">Los vuelos</h3>
+                        <p class="card-description">
+                            Primera parte desbloqueada: ya tenemos cómo llegar.
+                        </p>
+                        <div class="card-badge">¡LISTO! ✓</div>
+                    </div>
+                    
+                    <!-- Hotel Card -->
+                    <div class="surprise-card locked">
+                        <div class="card-icon-large">🏨</div>
+                        <h3 class="card-title">El hotel</h3>
+                        <p class="card-description">
+                            Un lugar especial donde descansaremos y recargaremos pilas.
+                        </p>
+                        <div class="card-badge">PRÓXIMAMENTE 🔒</div>
+                    </div>
+                    
+                    <!-- Wine Cellar Card -->
+                    <div class="surprise-card locked">
+                        <div class="card-icon-large">🍷</div>
+                        <h3 class="card-title">La bodega</h3>
+                        <p class="card-description">
+                            Una visita para probar el auténtico vino de Oporto.
+                        </p>
+                        <div class="card-badge">PRÓXIMAMENTE 🔒</div>
+                    </div>
+                    
+                    <!-- Unlockable Surprise Card -->
+                    <div class="surprise-card locked">
+                        <div class="card-icon-large">🎁</div>
+                        <h3 class="card-title">Sorpresa desbloqueable</h3>
+                        <p class="card-description">
+                            Algo especial espera por descubrir. Pronto lo desvelaremos.
+                        </p>
+                        <div class="card-badge">PRÓXIMAMENTE 🔒</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 7 - MENSAJE FINAL -->
+    <section id="final" class="screen final-screen">
+        <!-- Portuguese Tile Decorations -->
+        <div class="azulejo-decoration top-left"></div>
+        <div class="azulejo-decoration bottom-right"></div>
+        
+        <div class="content-wrapper">
+            <div class="final-content">
+                <h2 class="final-title">Y lo mejor no es el destino</h2>
+                <p class="final-text">Lo mejor es que me voy contigo.</p>
+                
+                <div class="final-heart">❤️</div>
+                
+                <p class="final-birthday">Feliz 30 cumpleaños, mi amor.</p>
+                
+                <div class="final-buttons">
+                    <button class="secondary-btn" id="backToStartBtn">Volver al inicio</button>
+                    <button class="cta-button" id="seeSurprisesBtn">Ver sorpresitas</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
